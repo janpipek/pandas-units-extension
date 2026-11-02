@@ -81,7 +81,7 @@ pre-commit = ">=4.2.0"
 mypy = ">=2.1.0"
 
 [feature.typing.tasks.typing]
-cmd = "pre-commit run"
+cmd = "pre-commit run --all-files"
 default-environment = "typing"
 description = "Run pre-commit for automatic formatting"
 
