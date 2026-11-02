@@ -34,6 +34,11 @@ from pandas_units_extension import (
     as_quantity,
 )
 
+skip_pandas_lt_3_1: pytest.MarkDecorator = pytest.mark.skipif(
+    Version(pd.__version__).release < (3, 1, 0),
+    reason="Only implemented for pandas >= 3.1.0",
+)
+
 _all_arithmetic_operators: list[str] = [
     "__add__",
     "__radd__",
@@ -354,27 +359,23 @@ class TestInterface(base.BaseInterfaceTests):
 
 
 class TestMethods(base.BaseMethodsTests):
-    where_mark_xfail: pytest.MarkDecorator = pytest.mark.xfail(
+    xfail_pandas_3_1_where: pytest.MarkDecorator = pytest.mark.xfail(
         Version(pd.__version__).release >= (3, 1, 0),
         reason="Test fails on pandas above 3.1.0, see pandas GH #67925 as list of Quantities (other object of where) is tried to be converted to a floats",
     )
-    where_mark_skipif: pytest.MarkDecorator = pytest.mark.skipif(
-        Version(pd.__version__).release < (3, 1, 0),
-        reason="Only implemented for pandas >= 3.1.0",
-    )
 
-    @where_mark_xfail
-    @where_mark_skipif
+    @xfail_pandas_3_1_where
+    @skip_pandas_lt_3_1
     def test_where_series_listlike_other(self, data):
         super().test_where_series_listlike_other(data)
 
-    @where_mark_xfail
-    @where_mark_skipif
+    @xfail_pandas_3_1_where
+    @skip_pandas_lt_3_1
     def test_where_series_listlike_other_wrong_length(self, data):
         super().test_where_series_listlike_other_wrong_length(data)
 
-    @where_mark_xfail
-    @where_mark_skipif
+    @xfail_pandas_3_1_where
+    @skip_pandas_lt_3_1
     def test_mask_listlike_other_inplace(self, data):
         super().test_mask_listlike_other_inplace(data)
 
@@ -519,10 +520,7 @@ class TestReduce(base.BaseReduceTests):
         with pytest.raises(TypeError):
             getattr(pd.Series(data), method)()
 
-    @pytest.mark.skipif(
-        Version(pd.__version__).release < (3, 1, 0),
-        reason="Only implemented for pandas >= 3.1.0",
-    )
+    @skip_pandas_lt_3_1
     @pytest.mark.filterwarnings("ignore::RuntimeWarning")
     @pytest.mark.parametrize("skipna", [True, False])
     def test_reduce_array(self, request, data, all_reductions, skipna: bool):
@@ -532,8 +530,6 @@ class TestReduce(base.BaseReduceTests):
             pytest.xfail(
                 "Reduction count is not supported by UnitsExtensionArray._reduce"
             )
-        # if self._supports_reduction(pd.Series(data), all_reductions):
-        #     pytest.xfail(f"Reduction {all_reductions} not supported for this dtype")
         super().test_reduce_array(request, data, all_reductions, skipna)
 
 
