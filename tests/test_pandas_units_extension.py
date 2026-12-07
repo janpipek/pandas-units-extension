@@ -542,7 +542,7 @@ class TestSetitem(base.BaseSetitemTests):
 
     @pytest.mark.xfail(
         Version(pd.__version__).release < (3, 2, 0),
-        reason="Index.get_loc() returns a InvalidIndexError instead of the expected KeyError (key not in index for setter) because Quantity is an instance of abc.Iterable"
+        reason="Index.get_loc() returns a InvalidIndexError instead of the expected KeyError (key not in index for setter) because Quantity is an instance of abc.Iterable",
     )
     def test_loc_setitem_with_expansion_preserves_ea_index_dtype(self, data):
         super().test_loc_setitem_with_expansion_preserves_ea_index_dtype(data)
