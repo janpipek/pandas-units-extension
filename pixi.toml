@@ -107,13 +107,13 @@ typing = { features = ["py315", "astropy", "pandas", "typing"] }
 [tasks]
 [tasks.test-all]
 cmd = """
-    pixi run --as-is -e py311 test -- -rfXE --tb=no
-    pixi run --as-is -e py312 test -- -rfXE --tb=no
-    pixi run --as-is -e py313 test -- -rfXE --tb=no
-    pixi run --as-is -e py314 test -- -rfXE --tb=no
-    pixi run --as-is -e py315 test -- -rfXE --tb=no
-    pixi run --as-is -e minimum-versions test -- -rfXE --tb=no
-    pixi run --as-is -e astropy-nightly test -- -rfXE --tb=no
-    pixi run --as-is -e pandas-nightly test -- -rfXE --tb=no
-"""
+    pixi run --frozen -e py311 test -- -rfXE --tb=no
+    pixi run --frozen -e py312 test -- -rfXE --tb=no
+    pixi run --frozen -e py313 test -- -rfXE --tb=no
+    pixi run --frozen -e py314 test -- -rfXE --tb=no
+    pixi run --frozen -e py315 test -- -rfXE --tb=no
+    pixi run --frozen -e minimum-versions test -- -rfXE --tb=no
+    pixi run --frozen -e astropy-nightly test -- -rfXE --tb=no
+    pixi run --frozen -e pandas-nightly test -- -rfXE --tb=no
+ """
 description = "Run task 'test' for all environments, hides traceback, but shows summary"
