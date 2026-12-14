@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
   pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
 
 jobs:
   test:
@@ -29,6 +31,12 @@ jobs:
           pixi-version: v0.83.0
           cache: true
           environments: ${{ matrix.environment }}
+
+      - name: Update to the latest nightly
+        if: endsWith(matrix.environment, '-nightly')
+        env:
+          ENVIRONMENT: ${{ matrix.environment }}
+        run: pixi update -e "$ENVIRONMENT" "${ENVIRONMENT%-nightly}"
 
       - name: Run pytest
         run: pixi run -e ${{ matrix.environment }} test
