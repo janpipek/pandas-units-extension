@@ -159,6 +159,7 @@ class UnitsDtype(ExtensionDtype):
     @classmethod
     def _get_plot_converter(cls):
         from astropy.visualization import MplQuantityConverter
+
         return [(u.Quantity, MplQuantityConverter)]
 
 
