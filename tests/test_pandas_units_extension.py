@@ -16,6 +16,13 @@ from pandas.core import ops, roperator
 from pandas.tests.extension import base
 from pandas.tests.extension.base import BaseOpsUtil
 from pandas.tests.extension.base.base import BaseExtensionTests
+# The PlottingTests class was added in pandas 3.1.0, so we need to handle the case
+# where it is not available in earlier versions.
+try:
+    from pandas.tests.extension.base import BasePlottingTests
+except ImportError:
+    BasePlottingTests = object  # type: ignore[assignment]
+
 from pandas.tests.extension.conftest import (
     as_array,
     as_frame,
@@ -757,6 +764,25 @@ class TestRepr:
 class TestUnaryOpsTests(base.BaseUnaryOpsTests):
     pass
 
+@pytest.mark.skipif(
+    Version(pd.__version__) < Version("3.1.0"),
+    reason="Plotting support for EA was added in pandas 3.1.0, see pandas GH #64535",
+)
+class TestPlottingTests(BasePlottingTests):
+    def test_plot_compatible_units(self):
+        pytest.importorskip("matplotlib")
+        s1 = pd.Series([1, 2, 3], dtype="unit[m]")
+        s2 = pd.Series([50, 150, 250], dtype="unit[cm]")
+        df = pd.DataFrame({"s1": s1, "s2": s2})
+        df.plot()
+
+    def test_plot_incompatible_units(self):
+        mpl = pytest.importorskip("matplotlib")
+        s1 = pd.Series([1, 2, 3], dtype="unit[m]")
+        s2 = pd.Series([50, 150, 250], dtype="unit[s]")
+        df = pd.DataFrame({"s1": s1, "s2": s2})
+        with pytest.raises(mpl.units.ConversionError):
+            df.plot()
 
 class TestUnitsSeriesAccessor(BaseOpsUtil):
     def test_init(self, simple_data):

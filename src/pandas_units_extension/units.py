@@ -156,6 +156,11 @@ class UnitsDtype(ExtensionDtype):
         # Different physical types, no common dtype
         return None
 
+    @classmethod
+    def _get_plot_converter(cls):
+        from astropy.visualization import MplQuantityConverter
+        return [(u.Quantity, MplQuantityConverter)]
+
 
 def convert(
     q: u.Quantity,
