@@ -76,13 +76,13 @@ description = "Run pytest test suite, defaults to target all tests in tests/"
 
 
 # Typing dependencies and task
-[feature.typing.dependencies]
+[feature.pre-commit.dependencies]
 pre-commit = ">=4.2.0"
 mypy = ">=2.1.0"
 
-[feature.typing.tasks.typing]
+[feature.pre-commit.tasks.pre-commit]
 cmd = "pre-commit run --all-files"
-default-environment = "typing"
+default-environment = "pre-commit"
 description = "Run pre-commit for automatic formatting"
 
 
@@ -101,7 +101,7 @@ py315 = { features = ["py315", "astropy", "pandas", "test-base"] }
 minimum-versions = { features = ["py311", "astropy", "pandas", "test-base", "minimum-versions"] }
 astropy-nightly = { features = ["py315", "astropy-nightly", "pandas", "test-base"] }
 pandas-nightly = { features = ["py315", "astropy", "pandas-nightly", "test-base"] }
-typing = { features = ["py315", "astropy", "pandas", "typing"] }
+pre-commit = { features = ["py315", "astropy", "pandas", "pre-commit"] }
 
 
 [tasks]
