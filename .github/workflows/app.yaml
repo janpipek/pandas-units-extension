@@ -12,7 +12,7 @@ jobs:
     strategy:
       matrix:
         os: ["ubuntu-latest"]
-        environment: [py311, py312, py313, py314, py315, minimum-versions, astropy-nightly, pandas-nightly]
+        environment: [py311, py312, py313, py314, py315, minimum-versions, no-optional, astropy-nightly, pandas-nightly]
         include:
           - os: windows-latest
             environment: py315
