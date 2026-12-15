@@ -62,6 +62,11 @@ python = "3.14.*"
 python = "3.15.*"
 
 
+# Optional dependencies
+[feature.optional-dependencies.dependencies]
+matplotlib = ">=3.10.5"
+
+
 # Testing dependencies and tasks
 [feature.test-base.dependencies]
 hypothesis = ">=6.116.0"
@@ -93,15 +98,16 @@ solve-strategy = "lowest-direct"
 
 
 [environments]
-py311 = { features = ["py311", "astropy", "pandas", "test-base"] }
-py312 = { features = ["py312", "astropy", "pandas", "test-base"] }
-py313 = { features = ["py313", "astropy", "pandas", "test-base"] }
-py314 = { features = ["py314", "astropy", "pandas", "test-base"] }
-py315 = { features = ["py315", "astropy", "pandas", "test-base"] }
-minimum-versions = { features = ["py311", "astropy", "pandas", "test-base", "minimum-versions"] }
-astropy-nightly = { features = ["py315", "astropy-nightly", "pandas", "test-base"] }
-pandas-nightly = { features = ["py315", "astropy", "pandas-nightly", "test-base"] }
-pre-commit = { features = ["py315", "astropy", "pandas", "pre-commit"] }
+py311 = { features = ["py311", "astropy", "pandas", "optional-dependencies", "test-base"] }
+py312 = { features = ["py312", "astropy", "pandas", "optional-dependencies", "test-base"] }
+py313 = { features = ["py313", "astropy", "pandas", "optional-dependencies", "test-base"] }
+py314 = { features = ["py314", "astropy", "pandas", "optional-dependencies", "test-base"] }
+py315 = { features = ["py315", "astropy", "pandas", "optional-dependencies", "test-base"] }
+minimum-versions = { features = ["py311", "astropy", "pandas", "optional-dependencies", "test-base", "minimum-versions"] }
+no-optional = { features = ["py315", "astropy", "pandas", "test-base"] }
+astropy-nightly = { features = ["py315", "astropy-nightly", "pandas", "optional-dependencies", "test-base"] }
+pandas-nightly = { features = ["py315", "astropy", "pandas-nightly", "optional-dependencies", "test-base"] }
+pre-commit = { features = ["py315", "astropy", "pandas", "optional-dependencies", "pre-commit"] }
 
 
 [tasks]
