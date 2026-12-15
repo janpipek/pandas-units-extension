@@ -836,7 +836,7 @@ class UnitsExtensionArray(ExtensionArray, ExtensionScalarOpsMixin):
 
     def value_counts(self, dropna=True) -> pd.Series:
         # Units preserved in the result index
-        result = pd.Index(self._value).value_counts(dropna=dropna)
+        result = pd.Index(self._value).value_counts(dropna=dropna, sort=False)
         result_index = UnitsExtensionArray(result.index, self.dtype.unit)
         result.index = result_index
         return result

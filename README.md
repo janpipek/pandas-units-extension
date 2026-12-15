@@ -13,11 +13,108 @@ Updated to be compatible with modern pandas since 2025 by Julian Harbeck during 
 pip install pandas-units-extensions
 ```
 
-For development:
+For development, check one of the following guides depending on the environment manager, the authors recommend either `uv` or `pixi`:
+
+<details><summary>pip</summary>
+<p>
+
+Install an editable version of the library into your current (virtual) environment with:
 
 ```bash
 pip install -e .
 ```
+
+</p>
+</details> 
+
+<details><summary>uv</summary>
+<p>
+
+`uv` is the defacto replacement for `pip` as a package manager with much higher speed.
+It features a universal lockfile [uv.lock](uv.lock) ensuring the same (developer) environment on all systems.
+The dependency resolution comes from the general [pyproject.toml](pyproject.toml), additional tool configuration might be added there.
+`uv` documentation and guides for installation and development can be found at
+https://docs.astral.sh/uv/.
+
+Some examples of using `uv`:
+
+- Install and update virtual environment:
+  ```bash
+  uv sync
+  ```
+- Run tests:
+  ```bash
+  uv run pytest tests
+  ```
+- Run `pre-commit` for linting and formatting:
+  ```bash
+  uv run pre-commit run --all-files 
+  ```
+
+</p>
+</details> 
+
+<details><summary>Pixi</summary>
+<p>
+
+`pixi` is a package management tool similar to `uv`, but build upon the conda package system instead of PyPI.
+Its main features are multiple environments (e.g. different python versions or nightly builds) and a task system, see examples down below.
+The `pixi` configuration and definition of envs and tasks is done in the [pixi.toml](pixi.toml) file and from that the [pixi.lock](pixi.lock) file is created.
+`pixi` documentation and guides for installation and development can be found at https://pixi.prefix.dev/.
+
+Some examples of using `pixi`:
+
+- Show environments with their dependencies and if they are installed:
+  ```bash
+  pixi info
+  ```
+- Install an environment, name provided through the `-e` flag:
+  ```bash
+  pixi install -e py315
+  ```
+- Install all environments:
+  ```bash
+  pixi install --all
+  ```
+- Update environments (ues `-e` with name for just one environment):
+  ```bash
+  pixi update
+  ```
+- List all tasks:
+  ```bash
+  pixi task list
+  ```
+  Currently the following tasks are defined:
+  ```
+  Task      Description
+  test      Run pytest test suite, defaults to target all tests in tests/
+  test-all  Run task 'test' for all environments, hides traceback, but shows summary
+  typing    Run pre-commit for automatic formatting
+  ```
+- Run test suite through `test` task, defaults to use `py315` environment:
+  ```bash
+  pixi run test
+  ```
+- Run test suite in another environment through `test` task with `-e` flag:
+  ```bash
+  pixi run -e pandas-nightly test
+  ```
+- To run the test suite with additional pytest flags use `--` after the task name (this separates task arguments from arguments just passed through to the underlying command), here to filter for test with the keyword expression `-k TestUfuncs`:
+  ```bash
+  pixi run test -- -k TestUfuncs
+  ```
+- Run test suite in all environments through `test-all` task (reduced output, to keep better overview, no traceback on errors, but summary on ):
+  ```bash
+  pixi run test-all
+  ```
+- Run `pre-commit` for linting and formatting through `pre-commit` task:
+  ```bash
+  pixi run pre-commit
+  ```
+
+</p>
+</details> 
+
 
 ## Examples
 
